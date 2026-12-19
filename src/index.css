@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-parchment: #FAF7F2;
+  --color-linen: #F2ECE1;
+  --color-sandstone: #E5DBCB;
+  --color-espresso: #1C1410;
+  --color-walnut: #2C211A;
+  --color-umber: #231A14;
+  --color-taupe: #615246;
+  --color-saffron: #9A5A12;
+  --color-saffron-hover: #7E480C;
+  --color-gold: #C98A32;
+  --color-veg: #1E6B3A;
+  --color-nonveg: #9B2226;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-parchment);
+    color: var(--color-umber);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--color-saffron);
+  }
+}

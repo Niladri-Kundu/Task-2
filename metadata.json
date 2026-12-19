@@ -1,0 +1,8 @@
+{
+  "name": "Shahi Pakwaan",
+  "description": "Royal shahi tandoor dining in Bandra West, Mumbai — explore the menu, reserve a table online, discover our story, and manage service.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

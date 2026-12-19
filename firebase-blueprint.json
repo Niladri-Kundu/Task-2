@@ -1,0 +1,251 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A dish or beverage served on the Shahi Pakwaan menu.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 280
+        },
+        "category": {
+          "type": "string",
+          "enum": ["starters", "mains", "breads", "desserts", "drinks"]
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in INR (10 to 15000)."
+        },
+        "isVeg": {
+          "type": "boolean"
+        },
+        "spiceLevel": {
+          "type": "integer",
+          "enum": [0, 1, 2, 3]
+        },
+        "isSignature": {
+          "type": "boolean"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "price",
+        "isVeg",
+        "spiceLevel",
+        "isSignature",
+        "available",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "SlotAvailability": {
+      "title": "SlotAvailability",
+      "description": "Non-PII aggregate booked guest count for a date and time slot.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "timeSlot": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$",
+          "maxLength": 5
+        },
+        "bookedGuests": {
+          "type": "integer",
+          "description": "Total booked seats in this slot (0 to 24)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["date", "timeSlot", "bookedGuests", "updatedAt"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Private guest table reservation record accessible only to admins after submission.",
+      "type": "object",
+      "properties": {
+        "confirmationCode": {
+          "type": "string",
+          "pattern": "^SP-[A-Z0-9]{6}$",
+          "maxLength": 9
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "timeSlot": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$",
+          "maxLength": 5
+        },
+        "slotDocId": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}_\\d{4}$",
+          "maxLength": 15
+        },
+        "guests": {
+          "type": "integer",
+          "description": "Number of guests (1 to 12)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^[0-9+\\-\\s()]{8,20}$",
+          "maxLength": 20
+        },
+        "specialRequests": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "seated", "no-show"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "confirmationCode",
+        "date",
+        "timeSlot",
+        "slotDocId",
+        "guests",
+        "name",
+        "phone",
+        "specialRequests",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Guest inquiry submitted from the Contact page.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "message", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized restaurant administrator account.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Sentinel document recording one-time menu seeding completion.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "itemCount", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Publicly readable restaurant menu catalog editable only by admins."
+    },
+    "/slotAvailability/{slotDocId}": {
+      "schema": { "$ref": "#/entities/SlotAvailability" },
+      "description": "Public non-PII seat counts per date and time slot, updated atomically with reservations."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Private guest reservations; public create-only with atomic slot count check; read/update/delete restricted to admins."
+    },
+    "/contactInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Guest contact messages; public create-only; read/delete restricted to admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted admin role records (read-only for owner/admin; managed out-of-band)."
+    },
+    "/seedMeta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedMeta" },
+      "description": "One-time database seeding sentinel readable/writable by admins only."
+    }
+  }
+}
